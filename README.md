@@ -137,6 +137,40 @@ http://localhost:15672 (user `guest`, password `guest`). If those ports are take
 `just publish` sends the whole feed every time you run it. To start again from an empty queue and database, run
 `just down` and then `just up`.
 
+## Running the solution
+
+Follow [Getting started](#getting-started). On a fresh setup, run `just publish` before starting the consumer so the
+publisher creates the `company-events` queue.
+
+In a separate terminal, start the consumer. MiniLM may download its model on first use.
+
+```bash
+just consumer
+```
+
+In another terminal, start FastAPI.
+
+```bash
+just api
+```
+
+Once the feed is processed, query the endpoint.
+
+```bash
+curl http://127.0.0.1:8000/companies/SYN-001550/similar
+```
+
+The endpoint returns up to four similar active companies by default. The optional `limit` query parameter accepts
+integers from 1 to 20.
+
+### Tests
+
+With PostgreSQL and pgvector running, run the full suite.
+
+```bash
+just test
+```
+
 ## What's already here
 
 ```

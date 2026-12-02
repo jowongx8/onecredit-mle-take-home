@@ -8,6 +8,7 @@ dependencies = [
   "fastapi",
   "fastembed",
   "pgvector",
+  "psycopg-pool",
   "psycopg[binary]",
   "uvicorn",
 ]
