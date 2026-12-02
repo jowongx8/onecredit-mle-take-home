@@ -17,5 +17,6 @@ package = false
 
 [dependency-groups]
 dev = [
+    "httpx",
     "ruff",
 ]
